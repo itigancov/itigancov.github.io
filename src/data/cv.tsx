@@ -4,7 +4,7 @@ import { Github, Linkedin } from "lucide-react";
 export const CV_DATA = {
   photoLink:
     "https://avatars.githubusercontent.com/u/93081413?s=400&u=8ba88fea28f7b3b4b76b8f35329fa29ccb97365c&v=4",
-  name: "Igor Tsygankov",
+  name: "Igor Tigancov",
   location: {
     title: "Georgia, Tbilisi",
     link: "https://maps.app.goo.gl/P4zb79Wm83oAuQRm9"
@@ -13,39 +13,60 @@ export const CV_DATA = {
     "Frontend Developer dedicated to crafting exceptional user experiences with a keen eye for detail.",
   summary: {
     description:
-      "Lead Frontend Developer with 7+ years of experience, excellent in JavaScript, TypeScript, React. I lead and mentor teams, conduct code reviews, and actively participate in projects to ensure seamless integration between frontend and backend components.",
+      "Lead Frontend Developer with 8+ years of experience, excellent in JavaScript, TypeScript, React. I lead and mentor teams, conduct code reviews, and actively participate in projects to ensure seamless integration between frontend and backend components.",
     details: [
-      "Knowledge of JavaScript, jQuery, React, Redux, Node.js, TypeScript, Webpack, Git.",
+      "Knowledge of JavaScript, TypeScript, React, Redux, Node.js, Webpack, jQuery, Git.",
       "Knowledge of HTML5, CSS3.",
       "Knowledge of SCSS / SASS CSS preprocessor and Bootstrap CSS framework.",
       "Experience in developing adaptive and cross-browser web applications.",
       "Experience in Figma, Adobe Photoshop, AdobeXD, Adobe Illustrator.",
       "Experience developing design systems for new or existing projects.",
-      "Experience of working with CMS Bitrix.",
       "Constant desire to learn new technologies and improvement of already studied techniques."
     ]
   },
   contact: {
-    email: "info@itsygankov.com",
+    email: "itigancov@gmail.com",
     social: [
       {
         name: "Telegram",
-        url: "https://t.me/I_Tsygankov",
+        url: "https://t.me/itigancov",
         icon: IconTelegram
       },
       {
         name: "LinkedIn",
-        url: "https://www.linkedin.com/in/igortsygankov",
+        url: "https://www.linkedin.com/in/igortigancov/",
         icon: Linkedin
       },
       {
         name: "Github",
-        url: "https://github.com/iTsygancov",
+        url: "https://github.com/iTigancov",
         icon: Github
       }
     ]
   },
   work: [
+    {
+      title: "Senior Frontend Developer",
+      company: "Coherent Solutions",
+      link: "https://www.coherentsolutions.com/",
+      time: "2024 - Present",
+      description:
+        "Working on a web-based platform for restaurants and restaurant administrators as part of a large-scale food delivery service. Due to NDA restrictions, project details remain confidential.",
+      stack: ["Typescript", "JavaScript", "React", "Redux", "Jest"],
+      print: {
+        responsibilities: {
+          title: "My responsibilities:",
+          content: [
+            "Developing new features and enhancing the admin-facing interface to improve usability, performance, and user satisfaction.",
+            "Making architectural decisions to ensure the frontend codebase is scalable, maintainable, and robust.",
+            "Writing and maintaining comprehensive test coverage, including unit tests, hermetic integration tests, and end-to-end (E2E) tests, to ensure product reliability.",
+            "Collaborating with cross-functional teams—including backend engineers and product managers—to deliver high-quality features efficiently.",
+            "Conducting code reviews and mentoring junior developers, promoting clean code principles and engineering best practices.",
+            "Contributing to developer experience improvements by identifying performance bottlenecks, refactoring legacy code, and optimizing CI/CD processes."
+          ]
+        }
+      }
+    },
     {
       title: "Lead Frontend Developer",
       company: "DAAC Digital",

@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google";
+import React from "react";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -11,7 +12,7 @@ const fontSans = FontSans({
 });
 
 export const metadata: Metadata = {
-  title: "Igor Tsygankov - CV",
+  title: "Igor Tigancov - CV",
   description:
     "Frontend Developer dedicated to crafting exceptional user experiences with a keen eye for detail."
 };

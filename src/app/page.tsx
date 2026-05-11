@@ -10,9 +10,11 @@ import { CV_DATA } from "@/data/cv";
 import { cn } from "@/lib/utils";
 import { Mail, MapPin } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 
 export default function Home() {
   const { shouldPrintDetails } = usePrintContext();
+  const [isDescriptionVisible, setIsDescriptionVisible] = useState(false);
 
   return (
     <>

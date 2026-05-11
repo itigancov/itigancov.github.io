@@ -6,19 +6,10 @@ import {
   CommandGroup,
   CommandInput,
   CommandItem,
-  CommandList,
-  CommandSeparator,
-  CommandShortcut
+  CommandList
 } from "@/components/ui/command";
 import { usePrintContext } from "@/context/PrintContext";
-import {
-  CreditCard,
-  File,
-  FileText,
-  LucideIcon,
-  Settings,
-  User
-} from "lucide-react";
+import { File, FileText, LucideIcon } from "lucide-react";
 import * as React from "react";
 
 interface CommandMenuProps {
