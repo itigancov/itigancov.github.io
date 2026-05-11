@@ -87,26 +87,26 @@ export default function Home() {
       <section className='mx-auto w-full max-w-2xl'>
         <div className='flex flex-col gap-2'>
           <h2 className='mb-2 text-2xl font-bold'>Summary</h2>
-          <p
+          <div
             className={cn(
-              "hidden text-sm font-medium text-muted-foreground",
+              "hidden space-y-2 text-sm font-medium text-muted-foreground",
               shouldPrintDetails && "print:block"
             )}
           >
             {CV_DATA.summary.details.map((item, index) => (
-              <span className='block' key={index}>
-                - {item}
-              </span>
+              <p key={index}>{item}</p>
             ))}
-          </p>
-          <p
+          </div>
+          <div
             className={cn(
-              "text-sm font-medium text-muted-foreground",
+              "space-y-2 text-sm font-medium text-muted-foreground",
               shouldPrintDetails && "print:hidden"
             )}
           >
-            {CV_DATA.summary.description}
-          </p>
+            {CV_DATA.summary.description.map((item, index) => (
+              <p key={index}>{item}</p>
+            ))}
+          </div>
         </div>
       </section>
       <section className='mx-auto w-full max-w-2xl'>

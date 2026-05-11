@@ -3,25 +3,26 @@ import { Github, Linkedin } from "lucide-react";
 
 export const CV_DATA = {
   photoLink:
-    "https://avatars.githubusercontent.com/u/93081413?s=400&u=8ba88fea28f7b3b4b76b8f35329fa29ccb97365c&v=4",
+    "https://avatars.githubusercontent.com/u/93081413?s=400&u=035ed2b90f29dc4afc7bfacd5317ff8e969e1aef&v=4",
   name: "Igor Tigancov",
   location: {
     title: "Georgia, Tbilisi",
     link: "https://maps.app.goo.gl/P4zb79Wm83oAuQRm9"
   },
   description:
-    "Frontend Developer dedicated to crafting exceptional user experiences with a keen eye for detail.",
+    "Senior Frontend Engineer focused on architecture, scalable systems, and engineering quality, with prior Tech Lead experience.",
   summary: {
-    description:
-      "Lead Frontend Developer with 8+ years of experience, excellent in JavaScript, TypeScript, React. I lead and mentor teams, conduct code reviews, and actively participate in projects to ensure seamless integration between frontend and backend components.",
+    description: [
+      "Focused on building scalable and maintainable frontend systems across complex product environments.",
+      "Experienced working with large monorepos, shared libraries, internal tooling, and architecture decisions that improve developer experience and product reliability.",
+      "Strong attention to consistency, code quality, and reducing unnecessary complexity across engineering workflows and user interfaces."
+    ],
     details: [
-      "Knowledge of JavaScript, TypeScript, React, Redux, Node.js, Webpack, jQuery, Git.",
-      "Knowledge of HTML5, CSS3.",
-      "Knowledge of SCSS / SASS CSS preprocessor and Bootstrap CSS framework.",
-      "Experience in developing adaptive and cross-browser web applications.",
-      "Experience in Figma, Adobe Photoshop, AdobeXD, Adobe Illustrator.",
-      "Experience developing design systems for new or existing projects.",
-      "Constant desire to learn new technologies and improvement of already studied techniques."
+      "I'm a Senior Frontend Engineer focused on building scalable, maintainable systems — not just features.",
+      "I work across the boundary of UI and architecture: from complex interfaces to internal libraries and monorepo ecosystems. My goal is always the same — to make systems simpler, faster, and easier to work with over time.",
+      "I tend to go deep into details. Clean abstractions, consistency, and developer experience matter to me as much as end-user experience. With a background in UI/UX design, I care about both how systems work and how they feel.",
+      "Previously worked as a Tech Lead, but I'm most effective in hands-on roles where I can directly influence architecture and engineering quality.",
+      "Core stack: React, TypeScript, modern frontend tooling"
     ]
   },
   contact: {
