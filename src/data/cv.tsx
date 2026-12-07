@@ -203,10 +203,31 @@ export const CV_DATA = {
   projects: [
     {
       title: "SpeedLink",
-      link: "https://speedlink.vercel.app/",
+      link: "https://itigancov.github.io/speedlink/",
       description:
-        "Chrome extension designed to streamline web browsing experience with custom shortcuts",
-      badges: ["Side project", "Typescript", "React", "Vite", "Tailwind CSS"]
+        "Chrome extension: hold Alt and press a key to open or switch to that key's page. Published on the Chrome Web Store.",
+      badges: [
+        "Side project",
+        "TypeScript",
+        "React",
+        "WXT",
+        "Tailwind CSS",
+        "Playwright"
+      ]
+    },
+    {
+      title: "Pith",
+      link: "https://itigancov.github.io/pith-site/",
+      description:
+        "Live-Markdown note editor for macOS: a global hotkey panel with a note stack, search and trash.",
+      badges: ["Side project", "Swift", "AppKit", "TextKit 2"]
+    },
+    {
+      title: "Phosglow",
+      link: "https://github.com/itigancov/phosglow",
+      description:
+        "Green phosphor CRT theme for terminals and AI coding tools, with an optional CRT shader for Ghostty.",
+      badges: ["Side project", "GLSL", "Shell", "Design"]
     },
     {
       title: "Doctrina eLearning platform",
