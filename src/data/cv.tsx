@@ -217,7 +217,7 @@ export const CV_DATA = {
     },
     {
       title: "Pith",
-      link: "/pith",
+      link: "https://itigancov.github.io/pith",
       description:
         "Live-Markdown note editor for macOS: a global hotkey panel with a note stack, search and trash.",
       stack: ["Swift", "AppKit", "TextKit 2"]
