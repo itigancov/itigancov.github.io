@@ -3,7 +3,6 @@ import { PrintContextProvider } from "@/context/PrintContext";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google";
-import Script from "next/script";
 import React from "react";
 
 const fontSans = FontSans({
@@ -35,8 +34,9 @@ export default function RootLayout({
             {children}
           </main>
         </PrintContextProvider>
-        {/* Cloudflare Web Analytics */}
-        <Script
+        {/* Cloudflare Web Analytics. Module scripts are deferred by default. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script
           type='module'
           src='https://static.cloudflareinsights.com/beacon.min.js'
           data-cf-beacon='{"token": "7521a24da6e64111825450c5960b92a0"}'
