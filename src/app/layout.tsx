@@ -35,12 +35,16 @@ export default function RootLayout({
           </main>
         </PrintContextProvider>
         {/* Cloudflare Web Analytics. Module scripts are deferred by default. */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script
-          type='module'
-          src='https://static.cloudflareinsights.com/beacon.min.js'
-          data-cf-beacon='{"token": "7521a24da6e64111825450c5960b92a0"}'
-        />
+        {process.env.CF_BEACON_TOKEN && (
+          // eslint-disable-next-line @next/next/no-sync-scripts
+          <script
+            type='module'
+            src='https://static.cloudflareinsights.com/beacon.min.js'
+            data-cf-beacon={JSON.stringify({
+              token: process.env.CF_BEACON_TOKEN
+            })}
+          />
+        )}
       </body>
     </html>
   );
