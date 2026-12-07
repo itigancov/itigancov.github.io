@@ -16,6 +16,10 @@ type WorkCardProps = {
   time: string;
   description: string;
   stack: string[];
+  /** Results worth seeing without the PDF: on screen and in the Short CV. */
+  highlights?: string[];
+  /** Earlier role: description only, on screen and in the Short CV. */
+  compact?: boolean;
   product?: {
     title: string;
     link: string;
@@ -48,10 +52,16 @@ const WorkCard = ({
   time,
   title,
   stack,
+  highlights,
+  compact,
   product,
   print
 }: WorkCardProps) => {
   const { shouldPrintDetails } = usePrintContext();
+  // Compact roles show product and stack only in the Detailed CV.
+  const detailsOnly = compact
+    ? cn("hidden", shouldPrintDetails && "print:block")
+    : undefined;
 
   return (
     <article>
@@ -65,12 +75,25 @@ const WorkCard = ({
 
       <p
         className={cn(
-          "mt-2 max-w-[65ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground",
+          "mt-2 max-w-[65ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground print:text-sm",
           shouldPrintDetails && "print:hidden"
         )}
       >
         {description}
       </p>
+
+      {highlights && highlights.length > 0 && (
+        <ul
+          className={cn(
+            "mt-2 max-w-[65ch] list-disc space-y-1 pl-4 text-[0.9375rem] leading-relaxed marker:text-muted-foreground print:text-sm",
+            shouldPrintDetails && "print:hidden"
+          )}
+        >
+          {highlights.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
 
       <div
         className={cn(
@@ -83,7 +106,7 @@ const WorkCard = ({
       </div>
 
       {product && (
-        <p className='mt-2 text-sm text-muted-foreground'>
+        <p className={cn("mt-2 text-sm text-muted-foreground", detailsOnly)}>
           Product:{" "}
           <ExternalLink className='text-foreground' href={product.link}>
             {product.title}
@@ -91,7 +114,7 @@ const WorkCard = ({
         </p>
       )}
 
-      <StackLine className='mt-2' items={stack} />
+      <StackLine className={cn("mt-2", detailsOnly)} items={stack} />
     </article>
   );
 };

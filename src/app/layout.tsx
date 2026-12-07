@@ -1,4 +1,5 @@
 import "./globals.css";
+import { NEW_TAB_HINT_ID } from "@/components/external-link";
 import { PrintContextProvider } from "@/context/PrintContext";
 import { CV_DATA } from "@/data/cv";
 import { cn } from "@/lib/utils";
@@ -18,9 +19,19 @@ const fontMono = IBM_Plex_Mono({
   variable: "--font-mono"
 });
 
+const title = `${CV_DATA.name} — ${CV_DATA.role}`;
+
 export const metadata: Metadata = {
-  title: `${CV_DATA.name} — ${CV_DATA.role}`,
-  description: CV_DATA.description
+  metadataBase: new URL("https://itigancov.github.io"),
+  title,
+  description: CV_DATA.description,
+  openGraph: {
+    type: "profile",
+    url: "/",
+    title,
+    description: CV_DATA.description
+  },
+  twitter: { card: "summary_large_image" }
 };
 
 export default function RootLayout({
@@ -42,6 +53,9 @@ export default function RootLayout({
             {children}
           </main>
         </PrintContextProvider>
+        <span id={NEW_TAB_HINT_ID} hidden>
+          Opens in a new tab
+        </span>
         {/* Cloudflare Web Analytics. Module scripts are deferred by default. */}
         {process.env.CF_BEACON_TOKEN && (
           // eslint-disable-next-line @next/next/no-sync-scripts

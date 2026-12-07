@@ -1,43 +1,39 @@
 "use client";
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState
-} from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 type PrintContext = {
+  /** Detailed CV on paper: long role lists instead of one-line descriptions. */
   shouldPrintDetails: boolean;
-  /** Opens the browser's print dialog, where the CV can be saved as PDF. */
-  printCv: (detailed: boolean) => void;
 };
 
 export const PrintContext = createContext<PrintContext | undefined>(undefined);
 
+/**
+ * Printing prints the Short CV. `?print=detailed` switches to the Detailed CV;
+ * scripts/build-pdfs.mjs uses it to render both PDFs at build time.
+ */
 export const PrintContextProvider = ({
   children
 }: {
   children: React.ReactNode;
 }) => {
-  const [shouldPrintDetails, setShouldPrintDetails] = useState(true);
+  const [variant, setVariant] = useState<"short" | "detailed">();
 
-  // Ctrl/⌘+P without the menu always prints the detailed CV.
   useEffect(() => {
-    const reset = () => setShouldPrintDetails(true);
-    window.addEventListener("afterprint", reset);
-    return () => window.removeEventListener("afterprint", reset);
+    const param = new URLSearchParams(window.location.search).get("print");
+    setVariant(param === "detailed" ? "detailed" : "short");
   }, []);
 
-  const printCv = useCallback((detailed: boolean) => {
-    setShouldPrintDetails(detailed);
-    // Let React commit the variant and any closing dialog animate out.
-    setTimeout(() => window.print(), 250);
-  }, []);
+  // Set once the variant has rendered; the PDF script waits for it.
+  useEffect(() => {
+    if (variant) document.documentElement.dataset.printVariant = variant;
+  }, [variant]);
+
+  const shouldPrintDetails = variant === "detailed";
 
   return (
-    <PrintContext.Provider value={{ shouldPrintDetails, printCv }}>
+    <PrintContext.Provider value={{ shouldPrintDetails }}>
       {children}
     </PrintContext.Provider>
   );

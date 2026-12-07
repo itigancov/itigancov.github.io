@@ -27,6 +27,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Chromium renders the CV PDFs after the static export.
+      - run: pnpm exec playwright-core install --with-deps chromium-headless-shell
       - run: pnpm build
         env:
           CF_BEACON_TOKEN: ${{ secrets.CF_BEACON_TOKEN }}

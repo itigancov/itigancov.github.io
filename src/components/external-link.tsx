@@ -1,6 +1,10 @@
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 
+/** Shared "Opens in a new tab" description, rendered once in the layout.
+ * A description, not part of the name, so headings that hold a link read cleanly. */
+export const NEW_TAB_HINT_ID = "new-tab-hint";
+
 type ExternalLinkProps = {
   href: string;
   children: React.ReactNode;
@@ -20,6 +24,7 @@ const ExternalLink = ({
     href={href}
     target='_blank'
     rel='noreferrer noopener'
+    aria-describedby={NEW_TAB_HINT_ID}
   >
     {children}
     {withIcon && (
@@ -28,7 +33,6 @@ const ExternalLink = ({
         className='size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-phosphor print:hidden'
       />
     )}
-    <span className='sr-only'> (opens in a new tab)</span>
   </a>
 );
 

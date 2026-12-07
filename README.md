@@ -16,8 +16,10 @@ Senior Frontend Engineer based in Tbilisi. I care about architecture, scalable s
 ```bash
 pnpm install
 pnpm dev     # http://localhost:3000
-pnpm build   # static export to out/
+pnpm build   # static export to out/, then both CV PDFs
 ```
+
+`pnpm build` renders the PDFs with Chromium: run `pnpm exec playwright-core install chromium-headless-shell` once. In `pnpm dev` the PDF links 404.
 
 Content lives in `src/data/cv.tsx`. Terms: [GLOSSARY.md](GLOSSARY.md).
 

@@ -21,7 +21,7 @@ const SideProjectCard = ({
     <p className='hidden font-mono text-xs text-muted-foreground print:block'>
       {displayUrl(link)}
     </p>
-    <p className='mt-1 max-w-[65ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground'>
+    <p className='mt-1 max-w-[65ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground print:text-sm'>
       {description}
     </p>
     <StackLine className='mt-2' items={stack} />

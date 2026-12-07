@@ -9,7 +9,6 @@ import {
   CommandItem,
   CommandList
 } from "@/components/ui/command";
-import { usePrintContext } from "@/context/PrintContext";
 import { File, FileText, LucideIcon, Mail } from "lucide-react";
 import * as React from "react";
 
@@ -22,12 +21,13 @@ type Link = {
 interface CommandMenuProps {
   email?: string;
   links: Link[];
+  pdf: { short: string; detailed: string };
 }
 
-export function CommandMenu({ email, links }: CommandMenuProps) {
+/** ⌘K / Ctrl+K palette. Its trigger lives in the footer, desktop only. */
+export function CommandMenu({ email, links, pdf }: CommandMenuProps) {
   const [open, setOpen] = React.useState(false);
   const [modifier, setModifier] = React.useState("⌘");
-  const { printCv } = usePrintContext();
 
   React.useEffect(() => {
     if (!/Mac|iPhone|iPad/.test(navigator.userAgent)) setModifier("Ctrl ");
@@ -51,16 +51,23 @@ export function CommandMenu({ email, links }: CommandMenuProps) {
   const openLink = (url: string) =>
     window.open(url, "_blank", "noopener,noreferrer");
 
+  const download = (url: string) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "";
+    a.click();
+  };
+
   return (
     <>
       <Button
-        className='hidden gap-2 text-muted-foreground lg:inline-flex print:hidden'
+        className='hidden h-8 gap-2 px-2 text-muted-foreground lg:inline-flex print:hidden'
         variant='ghost'
         size='sm'
         onClick={() => setOpen(true)}
         aria-keyshortcuts='Meta+K Control+K'
       >
-        All actions
+        Quick actions
         <kbd className='inline-flex h-5 select-none items-center rounded border bg-muted px-1.5 text-[11px] font-medium text-foreground/80'>
           {modifier}K
         </kbd>
@@ -71,27 +78,27 @@ export function CommandMenu({ email, links }: CommandMenuProps) {
           <CommandEmpty>
             Nothing matches. Try “PDF”, “email” or “GitHub”.
           </CommandEmpty>
-          <CommandGroup heading='Save as PDF'>
+          <CommandGroup heading='Download'>
             <CommandItem
               className='cursor-pointer gap-2'
-              value='pdf detailed cv full responsibilities achievements print'
-              onSelect={() => run(() => printCv(true))}
+              value='download cv pdf short resume'
+              onSelect={() => run(() => download(pdf.short))}
             >
-              <FileText className='text-muted-foreground' />
-              <span>Detailed CV</span>
+              <File className='text-muted-foreground' />
+              <span>CV</span>
               <span className='ml-auto text-xs text-muted-foreground'>
-                with responsibilities and achievements
+                PDF · summary and roles
               </span>
             </CommandItem>
             <CommandItem
               className='cursor-pointer gap-2'
-              value='pdf short cv basic summary print'
-              onSelect={() => run(() => printCv(false))}
+              value='download detailed cv pdf full responsibilities achievements resume'
+              onSelect={() => run(() => download(pdf.detailed))}
             >
-              <File className='text-muted-foreground' />
-              <span>Short CV</span>
+              <FileText className='text-muted-foreground' />
+              <span>Detailed CV</span>
               <span className='ml-auto text-xs text-muted-foreground'>
-                summary and role descriptions
+                PDF · responsibilities and achievements
               </span>
             </CommandItem>
           </CommandGroup>
