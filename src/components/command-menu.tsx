@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import {
   CommandDialog,
   CommandEmpty,
@@ -9,29 +10,28 @@ import {
   CommandList
 } from "@/components/ui/command";
 import { usePrintContext } from "@/context/PrintContext";
-import { File, FileText, LucideIcon } from "lucide-react";
+import { File, FileText, LucideIcon, Mail } from "lucide-react";
 import * as React from "react";
 
+type Link = {
+  name: string;
+  url: string;
+  icon: LucideIcon | ((props: React.SVGProps<SVGSVGElement>) => JSX.Element);
+};
+
 interface CommandMenuProps {
-  links: (
-    | {
-        name: string;
-        url: string;
-        icon: (props: React.SVGProps<SVGSVGElement>) => JSX.Element;
-      }
-    | {
-        name: string;
-        url: string;
-        icon: LucideIcon;
-      }
-  )[];
+  email?: string;
+  links: Link[];
 }
 
-export function CommandMenu({ links }: CommandMenuProps) {
+export function CommandMenu({ email, links }: CommandMenuProps) {
   const [open, setOpen] = React.useState(false);
-  const { setShouldPrintDetails } = usePrintContext();
+  const [modifier, setModifier] = React.useState("⌘");
+  const { printCv } = usePrintContext();
 
   React.useEffect(() => {
+    if (!/Mac|iPhone|iPad/.test(navigator.userAgent)) setModifier("Ctrl ");
+
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
@@ -43,65 +43,88 @@ export function CommandMenu({ links }: CommandMenuProps) {
     return () => document.removeEventListener("keydown", down);
   }, []);
 
-  const handlePrint = (value: boolean) => {
+  const run = (action: () => void) => {
     setOpen(false);
-    setShouldPrintDetails(value);
-    setTimeout(() => window.print(), 250);
+    action();
   };
 
+  const openLink = (url: string) =>
+    window.open(url, "_blank", "noopener,noreferrer");
+
   return (
-    <div className='fixed inset-x-0 bottom-0 m-0 hidden w-full cursor-pointer border-t border-t-slate-100 bg-white p-0 text-center lg:block print:hidden'>
-      <p
-        className='p-1 text-sm text-muted-foreground hover:bg-slate-50'
+    <>
+      <Button
+        className='hidden gap-2 text-muted-foreground lg:inline-flex print:hidden'
+        variant='ghost'
+        size='sm'
         onClick={() => setOpen(true)}
+        aria-keyshortcuts='Meta+K Control+K'
       >
-        Press{" "}
-        <kbd className='pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100'>
-          <span className='text-xs'>⌘</span>K
-        </kbd>{" "}
-        to open the command menu
-      </p>
+        All actions
+        <kbd className='inline-flex h-5 select-none items-center rounded border bg-muted px-1.5 text-[11px] font-medium text-foreground/80'>
+          {modifier}K
+        </kbd>
+      </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder='Type a command or search...' />
+        <CommandInput placeholder='Search actions and links…' />
         <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading='Actions'>
+          <CommandEmpty>
+            Nothing matches. Try “PDF”, “email” or “GitHub”.
+          </CommandEmpty>
+          <CommandGroup heading='Save as PDF'>
             <CommandItem
-              className='cursor-pointer'
-              onSelect={() => handlePrint(false)}
+              className='cursor-pointer gap-2'
+              value='pdf detailed cv full responsibilities achievements print'
+              onSelect={() => run(() => printCv(true))}
             >
-              <File className='size-4 text-muted-foreground' />
-              <span>Print Basic CV</span>
+              <FileText className='text-muted-foreground' />
+              <span>Detailed CV</span>
+              <span className='ml-auto text-xs text-muted-foreground'>
+                with responsibilities and achievements
+              </span>
             </CommandItem>
             <CommandItem
-              className='cursor-pointer'
-              onSelect={() => handlePrint(true)}
+              className='cursor-pointer gap-2'
+              value='pdf short cv basic summary print'
+              onSelect={() => run(() => printCv(false))}
             >
-              <FileText className='size-4 text-muted-foreground' />
-              <span>Print Full CV</span>
+              <File className='text-muted-foreground' />
+              <span>Short CV</span>
+              <span className='ml-auto text-xs text-muted-foreground'>
+                summary and role descriptions
+              </span>
             </CommandItem>
           </CommandGroup>
-          <CommandGroup heading='Links'>
+          <CommandGroup heading='Contact'>
+            {email && (
+              <CommandItem
+                className='cursor-pointer gap-2'
+                value={`email ${email}`}
+                onSelect={() =>
+                  run(() => (window.location.href = `mailto:${email}`))
+                }
+              >
+                <Mail className='text-muted-foreground' />
+                <span>Email</span>
+                <span className='ml-auto font-mono text-xs text-muted-foreground'>
+                  {email}
+                </span>
+              </CommandItem>
+            )}
             {links.map(({ url, name, icon: Icon }) => (
               <CommandItem
-                className='cursor-pointer'
+                className='cursor-pointer gap-2'
                 key={url}
-                onSelect={() => window.open(url)}
+                value={name}
+                onSelect={() => run(() => openLink(url))}
               >
-                <a
-                  className='flex items-center gap-2'
-                  href={url}
-                  target='_blank'
-                  rel='noreferrer noopener'
-                >
-                  <Icon className='size-4 text-muted-foreground' />
-                  <span>{name}</span>
-                </a>
+                <Icon className='text-muted-foreground' />
+                <span>{name}</span>
               </CommandItem>
             ))}
           </CommandGroup>
         </CommandList>
       </CommandDialog>
-    </div>
+    </>
   );
 }

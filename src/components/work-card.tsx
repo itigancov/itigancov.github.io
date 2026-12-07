@@ -1,7 +1,13 @@
-import { Badge } from "@/components/ui/badge";
+import ExternalLink from "@/components/external-link";
+import Period from "@/components/period";
+import StackLine from "@/components/stack-line";
 import { usePrintContext } from "@/context/PrintContext";
 import { cn } from "@/lib/utils";
-import { ExternalLink } from "lucide-react";
+
+type PrintList = {
+  title: string;
+  content: string[];
+};
 
 type WorkCardProps = {
   title: string;
@@ -10,16 +16,29 @@ type WorkCardProps = {
   time: string;
   description: string;
   stack: string[];
-  print: {
-    responsibilities: {
-      title: string;
-      content: string[];
-    };
-    achievements?: {
-      title: string;
-      content: string[];
-    };
+  product?: {
+    title: string;
+    link: string;
   };
+  print: {
+    responsibilities: PrintList;
+    achievements?: PrintList;
+  };
+};
+
+const PrintDetails = ({ list }: { list?: PrintList }) => {
+  if (!list || list.content.length === 0) return null;
+
+  return (
+    <div className='text-sm text-muted-foreground'>
+      <p className='font-semibold text-foreground'>{list.title}</p>
+      <ul className='list-disc space-y-0.5 pl-4 marker:text-muted-foreground'>
+        {list.content.map((item) => (
+          <li key={item}>{item.trim()}</li>
+        ))}
+      </ul>
+    </div>
+  );
 };
 
 const WorkCard = ({
@@ -29,33 +48,24 @@ const WorkCard = ({
   time,
   title,
   stack,
+  product,
   print
 }: WorkCardProps) => {
   const { shouldPrintDetails } = usePrintContext();
 
   return (
-    <div className='-space-y-1'>
-      <div className='flex items-center justify-between'>
-        <h3 className='text-lg font-bold'>
-          <a
-            className='flex items-center gap-2 underline-offset-4 hover:underline'
-            href={link}
-            target='_blank'
-            rel='noreferrer noopener'
-          >
-            {company}
-            <ExternalLink className='size-4 text-muted-foreground print:hidden' />
-          </a>
+    <article>
+      <header className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 print:break-after-avoid'>
+        <h3 className='text-[1.0625rem] font-semibold tracking-tight'>
+          <ExternalLink href={link}>{company}</ExternalLink>
         </h3>
-        <p className='text-nowrap text-xs text-muted-foreground'>{time}</p>
-      </div>
-      <p className='text-balance py-2 text-sm font-medium print:font-bold'>
-        {title}
-      </p>
+        <Period time={time} />
+      </header>
+      <p className='text-pretty text-sm font-medium'>{title}</p>
 
       <p
         className={cn(
-          "text-sm font-medium text-muted-foreground",
+          "mt-2 max-w-[65ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground",
           shouldPrintDetails && "print:hidden"
         )}
       >
@@ -63,47 +73,26 @@ const WorkCard = ({
       </p>
 
       <div
-        className={cn("hidden space-y-4", shouldPrintDetails && "print:block")}
+        className={cn(
+          "mt-2 hidden space-y-3",
+          shouldPrintDetails && "print:block"
+        )}
       >
-        <p className='hidden text-sm font-medium text-muted-foreground print:block'>
-          <span className='print:font-semibold'>
-            {print.responsibilities.title}
-          </span>
-          {print.responsibilities.content.map((item, index) => (
-            <span className='block' key={index}>
-              - {item}
-            </span>
-          ))}
-        </p>
-        <p className='hidden text-sm font-medium text-muted-foreground print:block'>
-          <span className='print:font-semibold'>
-            {print.achievements?.title}
-          </span>
-          {print.achievements?.content?.map((item, index) => (
-            <span className='block' key={index}>
-              - {item}
-            </span>
-          ))}
-        </p>
+        <PrintDetails list={print.responsibilities} />
+        <PrintDetails list={print.achievements} />
       </div>
 
-      <div className='flex items-start space-x-2 pt-2 md:items-center print:items-center'>
-        <h4 className='text-xs font-semibold text-muted-foreground print:font-bold print:text-black'>
-          Stack:
-        </h4>
-        <div className='flex flex-wrap gap-2'>
-          {stack.map((badge) => (
-            <Badge
-              className='cursor-pointer print:h-auto print:p-0'
-              key={badge}
-              variant='secondary'
-            >
-              {badge}
-            </Badge>
-          ))}
-        </div>
-      </div>
-    </div>
+      {product && (
+        <p className='mt-2 text-sm text-muted-foreground'>
+          Product:{" "}
+          <ExternalLink className='text-foreground' href={product.link}>
+            {product.title}
+          </ExternalLink>
+        </p>
+      )}
+
+      <StackLine className='mt-2' items={stack} />
+    </article>
   );
 };
 

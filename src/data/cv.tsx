@@ -2,11 +2,11 @@ import { IconTelegram } from "@/components/icons/IconTelegram";
 import { Github, Linkedin } from "lucide-react";
 
 export const CV_DATA = {
-  photoLink:
-    "https://avatars.githubusercontent.com/u/93081413?s=400&u=035ed2b90f29dc4afc7bfacd5317ff8e969e1aef&v=4",
+  photoLink: "/photo.webp",
   name: "Igor Tigancov",
+  role: "Senior Frontend Engineer",
   location: {
-    title: "Georgia, Tbilisi",
+    title: "Tbilisi, Georgia",
     link: "https://maps.app.goo.gl/P4zb79Wm83oAuQRm9"
   },
   description:
@@ -39,7 +39,7 @@ export const CV_DATA = {
         icon: Linkedin
       },
       {
-        name: "Github",
+        name: "GitHub",
         url: "https://github.com/iTigancov",
         icon: Github
       }
@@ -53,7 +53,7 @@ export const CV_DATA = {
       time: "2024 - Present",
       description:
         "Working on a web-based platform for restaurants and restaurant administrators as part of a large-scale food delivery service. Due to NDA restrictions, project details remain confidential.",
-      stack: ["Typescript", "JavaScript", "React", "Redux", "Jest"],
+      stack: ["TypeScript", "JavaScript", "React", "Redux", "Jest"],
       print: {
         responsibilities: {
           title: "My responsibilities:",
@@ -75,7 +75,11 @@ export const CV_DATA = {
       time: "2023 - Present",
       description:
         "Lead the team, contribute, conduct code reviews, collaborate with the backend team and implement new technologies.",
-      stack: ["Typescript", "React", "Next.js", "Zustand", "TailwindCSS"],
+      stack: ["TypeScript", "React", "Next.js", "Zustand", "Tailwind CSS"],
+      product: {
+        title: "Doctrina eLearning platform",
+        link: "https://doc.daacdigital.com/doctrina-auth/login"
+      },
       print: {
         responsibilities: {
           title: "My responsibilities:",
@@ -101,6 +105,10 @@ export const CV_DATA = {
       description:
         "Built React interfaces, wrote tests, collaborated in Scrum and achieved higher test coverage, efficient Storybook implementation, contributed to a new user flow and removed legacy code to improve project performance.",
       stack: ["JavaScript", "React", "Webpack", "Redux-Saga", "SASS"],
+      product: {
+        title: "Wiley Research Exchange (ReX)",
+        link: "https://authorservices.wiley.com/"
+      },
       print: {
         responsibilities: {
           title: "My responsibilities:",
@@ -133,6 +141,10 @@ export const CV_DATA = {
       description:
         "Updated UI design, implemented React, and optimized solutions including a design system and a real-time workout tracking app.",
       stack: ["JavaScript", "React", "Webpack", "Redux", "SASS"],
+      product: {
+        title: "Rendez-Vous eLearning platform",
+        link: "https://do.rendez-vous.ru"
+      },
       print: {
         responsibilities: {
           title: "My responsibilities:",
@@ -156,7 +168,7 @@ export const CV_DATA = {
       }
     },
     {
-      title: "Wev Developer",
+      title: "Web Developer",
       company: "RetroRadiator",
       link: "https://retroradiator.ru",
       time: "2017 - 2019",
@@ -185,14 +197,14 @@ export const CV_DATA = {
     }
   ],
   education: {
-    title:
-      "Moscow Technical School of Space Instrument Engineering N.E. Bauman Moscow State Technical University",
+    title: "Moscow Technical School of Space Instrument Engineering",
+    institution: "N.E. Bauman Moscow State Technical University",
     time: "2009 - 2013",
     field: "Automatic Control Systems, Technician"
   },
   skills: [
-    "Typescript",
-    "Javascript",
+    "TypeScript",
+    "JavaScript",
     "React",
     "Next.js",
     "Redux",
@@ -200,59 +212,27 @@ export const CV_DATA = {
     "Tailwind CSS"
   ],
   tools: ["VS Code", "Vim", "Git", "Node.js", "Vite", "Webpack", "Figma"],
-  projects: [
+  sideProjects: [
     {
       title: "SpeedLink",
       link: "https://itigancov.github.io/speedlink/",
       description:
         "Chrome extension: hold Alt and press a key to open or switch to that key's page. Published on the Chrome Web Store.",
-      badges: [
-        "Side project",
-        "TypeScript",
-        "React",
-        "WXT",
-        "Tailwind CSS",
-        "Playwright"
-      ]
+      stack: ["TypeScript", "React", "WXT", "Tailwind CSS", "Playwright"]
     },
     {
       title: "Pith",
       link: "https://itigancov.github.io/pith-site/",
       description:
         "Live-Markdown note editor for macOS: a global hotkey panel with a note stack, search and trash.",
-      badges: ["Side project", "Swift", "AppKit", "TextKit 2"]
+      stack: ["Swift", "AppKit", "TextKit 2"]
     },
     {
       title: "Phosglow",
       link: "https://github.com/itigancov/phosglow",
       description:
         "Green phosphor CRT theme for terminals and AI coding tools, with an optional CRT shader for Ghostty.",
-      badges: ["Side project", "GLSL", "Shell", "Design"]
-    },
-    {
-      title: "Doctrina eLearning platform",
-      link: "https://doc.daacdigital.com/doctrina-auth/login",
-      description: "Internal educational platform for DAAC Digital employees",
-      badges: ["Typescript", "React", "Next.js", "Zustand", "Tailwind CSS"]
-    },
-    {
-      title: "Wiley Research Exchange (ReX)",
-      link: "https://authorservices.wiley.com/",
-      description:
-        "Platform that connects researchers, reviewers, and editors to streamline the publication process",
-      badges: ["JavaScript", "React", "Webpack", "Redux-Saga", "SASS"]
-    },
-    {
-      title: "Rendez-Vous eLearning platform",
-      link: "https://do.rendez-vous.ru",
-      description: "Internal educational platform for Rendez-Vous employees",
-      badges: ["JavaScript", "React", "Webpack", "Redux", "SASS"]
-    },
-    {
-      title: "RetroRadiator online store",
-      link: "https://retroradiator.ru/",
-      description: "Online store",
-      badges: ["JavaScript", "jQuery", "PHP", "Bootstrap"]
+      stack: ["GLSL", "Shell", "Design"]
     }
   ]
 };

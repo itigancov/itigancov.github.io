@@ -1,19 +1,26 @@
 import "./globals.css";
 import { PrintContextProvider } from "@/context/PrintContext";
+import { CV_DATA } from "@/data/cv";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import React from "react";
 
-const fontSans = FontSans({
+const fontSans = IBM_Plex_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans"
 });
 
+const fontMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono"
+});
+
 export const metadata: Metadata = {
-  title: "Igor Tigancov - CV",
-  description:
-    "Frontend Developer dedicated to crafting exceptional user experiences with a keen eye for detail."
+  title: `${CV_DATA.name} — ${CV_DATA.role}`,
+  description: CV_DATA.description
 };
 
 export default function RootLayout({
@@ -26,11 +33,12 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable
+          fontSans.variable,
+          fontMono.variable
         )}
       >
         <PrintContextProvider>
-          <main className='relative mx-auto scroll-my-12 space-y-14 overflow-auto p-4 md:p-16 print:p-12'>
+          <main className='mx-auto flex w-full max-w-2xl flex-col gap-16 px-5 py-12 sm:px-8 md:py-20 print:max-w-none print:gap-8 print:p-12'>
             {children}
           </main>
         </PrintContextProvider>

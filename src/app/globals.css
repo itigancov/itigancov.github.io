@@ -1,76 +1,142 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- 
+
 @layer base {
+  /* Light: paper with a faint green cast. Also the print palette. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    color-scheme: light;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
- 
+    --background: 100 12% 98.5%;
+    --foreground: 150 16% 9%;
+
+    --card: 100 12% 98.5%;
+    --card-foreground: 150 16% 9%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
- 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
- 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
- 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
- 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
- 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --popover-foreground: 150 16% 9%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
- 
+    --primary: 150 16% 11%;
+    --primary-foreground: 100 12% 97%;
+
+    --secondary: 110 10% 94%;
+    --secondary-foreground: 150 16% 11%;
+
+    --muted: 110 10% 94%;
+    --muted-foreground: 150 6% 34%;
+
+    --accent: 135 28% 92%;
+    --accent-foreground: 150 16% 9%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 110 8% 87%;
+    --input: 110 8% 82%;
+    --ring: 142 70% 28%;
+
+    /* Phosphor green: the single accent, from Phosglow. */
+    --phosphor: 142 70% 28%;
+
     --radius: 0.5rem;
   }
- 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
- 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
- 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
- 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
- 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
- 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
- 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
- 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
- 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+
+  /* Dark: a phosphor screen at rest. Screen only, so print stays on paper. */
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+
+      --background: 150 14% 6%;
+      --foreground: 110 14% 89%;
+
+      --card: 150 14% 6%;
+      --card-foreground: 110 14% 89%;
+
+      --popover: 150 12% 9%;
+      --popover-foreground: 110 14% 89%;
+
+      --primary: 110 14% 89%;
+      --primary-foreground: 150 16% 8%;
+
+      --secondary: 150 10% 13%;
+      --secondary-foreground: 110 14% 89%;
+
+      --muted: 150 10% 13%;
+      --muted-foreground: 130 6% 64%;
+
+      --accent: 145 22% 15%;
+      --accent-foreground: 110 14% 92%;
+
+      --destructive: 0 62% 50%;
+      --destructive-foreground: 0 0% 98%;
+
+      --border: 150 8% 18%;
+      --input: 150 8% 24%;
+      --ring: 134 62% 56%;
+
+      --phosphor: 134 62% 56%;
+    }
+  }
+
+  /* Paper is white: no tinted page box when backgrounds are printed. */
+  @media print {
+    :root {
+      --background: 0 0% 100%;
+      --card: 0 0% 100%;
+    }
   }
 }
- 
+
 @layer base {
   * {
     @apply border-border;
   }
+
+  html {
+    scrollbar-color: hsl(var(--border)) transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground;
+    caret-color: hsl(var(--phosphor));
+    accent-color: hsl(var(--phosphor));
+  }
+
+  ::selection {
+    background: hsl(var(--phosphor) / 0.22);
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  kbd {
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+}
+
+@layer components {
+  /* Text links: quiet at rest, a phosphor underline on hover and focus. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .link:hover,
+  .link:focus-visible {
+    text-decoration-color: hsl(var(--phosphor));
+  }
+
+  @media print {
+    .link {
+      text-decoration: none;
+    }
   }
 }
