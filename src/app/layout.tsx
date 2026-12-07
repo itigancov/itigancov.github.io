@@ -1,9 +1,9 @@
 import "./globals.css";
 import { PrintContextProvider } from "@/context/PrintContext";
 import { cn } from "@/lib/utils";
-import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google";
+import Script from "next/script";
 import React from "react";
 
 const fontSans = FontSans({
@@ -35,7 +35,12 @@ export default function RootLayout({
             {children}
           </main>
         </PrintContextProvider>
-        <Analytics />
+        {/* Cloudflare Web Analytics */}
+        <Script
+          type='module'
+          src='https://static.cloudflareinsights.com/beacon.min.js'
+          data-cf-beacon='{"token": "7521a24da6e64111825450c5960b92a0"}'
+        />
       </body>
     </html>
   );
